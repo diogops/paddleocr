@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nul)",
+      "Bash(if exist .cursor dir .cursor /s /b)",
+      "Bash(curl:*)",
+      "WebFetch(domain:www.paddlepaddle.org.cn)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebSearch",
+      "WebFetch(domain:paddlepaddle.github.io)",
+      "WebFetch(domain:www.paddleocr.ai)",
+      "Bash(docker build:*)",
+      "Bash(docker system prune:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

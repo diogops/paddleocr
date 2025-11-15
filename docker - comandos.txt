@@ -1,0 +1,79 @@
+ 1. Fazer o Build da Imagem
+
+  docker build -t chacallgyn/paddleocr:latest .
+
+  Nota: Este processo pode demorar 10-15 minutos porque precisa baixar a imagem base NVIDIA CUDA (2GB) e instalar o PaddlePaddle GPU (1-2GB).
+
+  2. Rodar a Imagem Localmente
+
+  docker run -d -p 8000:8000 --name paddleocr-test chacallgyn/paddleocr:latest
+
+  Nota: Se você tiver GPU NVIDIA e quiser testá-la, use:
+  docker run -d -p 8000:8000 --gpus all --name paddleocr-test chacallgyn/paddleocr:latest
+
+  3. Testar os Endpoints
+
+  Aguarde uns 5-10 segundos para o container iniciar, depois teste:
+
+  # Testar endpoint /hello
+  curl http://localhost:8000/hello
+
+  # Testar endpoint /health
+  curl http://localhost:8000/health
+
+  # Testar endpoint /ready
+  curl http://localhost:8000/ready
+
+  # Testar endpoint /live
+  curl http://localhost:8000/live
+
+  # Testar endpoint /started
+  curl http://localhost:8000/started
+
+  # Testar endpoint /test (este faz OCR de verdade e pode demorar mais)
+  curl http://localhost:8000/test
+
+  4. Parar e Remover o Container de Teste
+
+  docker stop paddleocr-test
+  docker rm paddleocr-test
+
+  5. Fazer Login no DockerHub
+
+  docker login -u chacallgyn
+
+  Você será solicitado a digitar sua senha do DockerHub.
+
+  6. Fazer Push para o DockerHub
+
+  Como já demos o nome correto na hora do build (chacallgyn/paddleocr:latest), basta fazer:
+
+  docker push chacallgyn/paddleocr:latest
+
+  Nota: O push também pode demorar bastante (10-20 minutos) porque a imagem é grande (~5-8GB).
+
+  ---
+  Resumo Completo em Sequência:
+
+  # 1. Build
+  docker build -t chacallgyn/paddleocr:latest .
+
+  # 2. Testar localmente
+  docker run -d -p 8000:8000 --name paddleocr-test chacallgyn/paddleocr:latest
+
+  # 3. Aguardar 10 segundos
+  sleep 10
+
+  # 4. Testar endpoints
+  curl http://localhost:8000/hello
+  curl http://localhost:8000/health
+
+  # 5. Parar teste
+  docker stop paddleocr-test
+  docker rm paddleocr-test
+
+  # 6. Login no DockerHub
+  docker login -u chacallgyn
+
+  # 7. Push
+  docker push chacallgyn/paddleocr:latest

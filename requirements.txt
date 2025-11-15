@@ -1,0 +1,24 @@
+# Web framework
+fastapi
+uvicorn[standard]
+
+# PaddleOCR with all features (inference + doc parsing + IE + translation)
+paddleocr[all]
+
+# Core PaddleOCR dependencies (already included with paddleocr[all], listed for reference)
+shapely
+scikit-image
+pyclipper
+lmdb
+tqdm
+numpy
+rapidfuzz
+opencv-python
+opencv-contrib-python
+cython
+Pillow
+pyyaml
+requests
+albumentations
+albucore
+packaging
